@@ -2,4 +2,6 @@
 * import sbt (use sbt shell for build and import)
 * in sbt shell in intellij: ++2.12.4
 * set correct sdk version (2.12.4)
-* may need to rerun ++2.12.4 - haven't figured out yet
+* need to rerun ++2.12.4 at startup - haven't figured out workaround yet
+
+# rocket
