@@ -5,3 +5,5 @@
 * need to rerun ++2.12.4 at startup - haven't figured out workaround yet
 
 # rocket
+* register file = rf in RocketCore
+* ICache -> IBuf -> decode
