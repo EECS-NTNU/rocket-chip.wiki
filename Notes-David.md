@@ -10,3 +10,4 @@
 # rocket
 * register file = rf in RocketCore
 * ICache -> IBuf -> decode
+* difference between DCache and NBDcache??
