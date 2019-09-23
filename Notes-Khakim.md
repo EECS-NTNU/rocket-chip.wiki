@@ -10,3 +10,7 @@
 # RocketChip simulation
 
 # RocketChip synthesis
+* RocketChip on Nexys4ddr (https://github.com/cnrv/fpga-rocket-chip)
+* RocketChip Freedom (https://github.com/EECS-NTNU/freedom)
+* RocketChip on ZedBoard (https://github.com/eliaskousk/parallella-riscv)
+* Modification of Freedom to run it on Zeowaa board (https://github.com/atrosinenko/freedom/tree/intel-zeowaa)
