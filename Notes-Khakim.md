@@ -8,7 +8,8 @@
 * TileLink specification (https://sifive.cdn.prismic.io/sifive%2F57f93ecf-2c42-46f7-9818-bcdd7d39400a_tilelink-spec-1.7.1.pdf)
 * Architecture and Interfaces (https://ra.ziti.uni-heidelberg.de/cag/images/seminars/ws16/2016-noeltner-augustin-report.pdf)
 # RocketChip simulation
-
+* FPGA-Accelerated Simulation (https://people.eecs.berkeley.edu/~dgkim/static/publications/carrv17-talk.pdf)
+* FireSim (https://github.com/firesim/firesim)
 # RocketChip synthesis
 * RocketChip on Nexys4ddr (https://github.com/cnrv/fpga-rocket-chip)
 * RocketChip Freedom (https://github.com/EECS-NTNU/freedom)
