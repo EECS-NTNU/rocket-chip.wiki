@@ -32,8 +32,7 @@ ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   keep_clock_enabled = Output(Bool())
 }
 
-
-// diplomacy connection to memory???
+//tilelink master port
 ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
   a = chisel3.util.DecoupledIO{
     ready = Input(Bool())
@@ -99,5 +98,5 @@ ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
   }
 }
 
-ICacheModule.tl_in = doesn't exist (None)
+ICacheModule.tl_in = doesn't exist (None) => no slave port
 ```
