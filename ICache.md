@@ -1,3 +1,4 @@
+io for a BigCore
 ```
 ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   hartid = Input(UInt((1.W)))                            // id of the thread/processor
@@ -97,4 +98,6 @@ ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
     }
   }
 }
+
+ICacheModule.tl_in = doesn't exist (None)
 ```
