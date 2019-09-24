@@ -30,6 +30,8 @@ ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   clock_enabled = Input(Bool())
   keep_clock_enabled = Output(Bool())
 }
+
+
 // diplomacy connection to memory???
 ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
   a = chisel3.util.DecoupledIO{
