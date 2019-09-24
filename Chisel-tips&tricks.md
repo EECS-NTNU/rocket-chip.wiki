@@ -55,8 +55,11 @@ To prevent the FIRRTL compiler to optimize your structures away wrap them in don
     }
   }
 
-  println(prettyPrintIO(io))```
+  println(prettyPrintIO(io))
+```
+
 * sample output for IO of HellaCacheArbiter
+
 ```Bundle{
   mem = freechips.rocketchip.rocket.HellaCacheIO{
     clock_enabled = Input(Bool())
@@ -246,4 +249,5 @@ To prevent the FIRRTL compiler to optimize your structures away wrap them in don
       }
     },
   )
-}```
+}
+```
