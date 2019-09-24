@@ -17,7 +17,8 @@ To prevent the FIRRTL compiler to optimize your structures away wrap them in don
 
 ## pretty print chisel wires before elaboration
 * enables flat printing of nested bundles (e.g. IO)
-```  def prettyPrintIO(d: Data, depth: Int = 0, indent: String = "  ") : String = {
+```  
+def prettyPrintIO(d: Data, depth: Int = 0, indent: String = "  ") : String = {
     val desc = d match {
       case aggregate: Aggregate => aggregate match {
         case vec: Vec[_] => {
@@ -60,7 +61,8 @@ To prevent the FIRRTL compiler to optimize your structures away wrap them in don
 
 * sample output for IO of HellaCacheArbiter
 
-```Bundle{
+```
+Bundle{
   mem = freechips.rocketchip.rocket.HellaCacheIO{
     clock_enabled = Input(Bool())
     keep_clock_enabled = Output(Bool())
