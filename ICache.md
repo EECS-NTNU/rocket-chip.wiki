@@ -30,4 +30,69 @@ ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   clock_enabled = Input(Bool())
   keep_clock_enabled = Output(Bool())
 }
+// diplomacy connection to memory???
+ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
+  a = chisel3.util.DecoupledIO{
+    ready = Input(Bool())
+    valid = Output(Bool())
+    bits = freechips.rocketchip.tilelink.TLBundleA{
+      opcode = Output(UInt((3.W)))
+      param = Output(UInt((3.W)))
+      size = Output(UInt((3.W)))
+      source = Output(UInt((1.W)))
+      address = Output(UInt((38.W)))
+      mask = Output(UInt((8.W)))
+      data = Output(UInt((64.W)))
+      corrupt = Output(Bool())
+    }
+  }
+  b = chisel3.util.DecoupledIO{
+    ready = Output(Bool())
+    valid = Input(Bool())
+    bits = freechips.rocketchip.tilelink.TLBundleB{
+      opcode = Input(UInt((3.W)))
+      param = Input(UInt((2.W)))
+      size = Input(UInt((3.W)))
+      source = Input(UInt((1.W)))
+      address = Input(UInt((38.W)))
+      mask = Input(UInt((8.W)))
+      data = Input(UInt((64.W)))
+      corrupt = Input(Bool())
+    }
+  }
+  c = chisel3.util.DecoupledIO{
+    ready = Input(Bool())
+    valid = Output(Bool())
+    bits = freechips.rocketchip.tilelink.TLBundleC{
+      opcode = Output(UInt((3.W)))
+      param = Output(UInt((3.W)))
+      size = Output(UInt((3.W)))
+      source = Output(UInt((1.W)))
+      address = Output(UInt((38.W)))
+      data = Output(UInt((64.W)))
+      corrupt = Output(Bool())
+    }
+  }
+  d = chisel3.util.DecoupledIO{
+    ready = Output(Bool())
+    valid = Input(Bool())
+    bits = freechips.rocketchip.tilelink.TLBundleD{
+      opcode = Input(UInt((3.W)))
+      param = Input(UInt((2.W)))
+      size = Input(UInt((3.W)))
+      source = Input(UInt((1.W)))
+      sink = Input(UInt((3.W)))
+      denied = Input(Bool())
+      data = Input(UInt((64.W)))
+      corrupt = Input(Bool())
+    }
+  }
+  e = chisel3.util.DecoupledIO{
+    ready = Input(Bool())
+    valid = Output(Bool())
+    bits = freechips.rocketchip.tilelink.TLBundleE{
+      sink = Output(UInt((3.W)))
+    }
+  }
+}
 ```
