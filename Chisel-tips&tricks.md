@@ -30,7 +30,7 @@ def prettyPrintIO(d: Data, depth: Int = 0, indent: String = "  ") : String = {
           case bundle: Bundle => {
             val className = bundle.getClass.getName
             val name = if (className.contains("$")) bundle.className else className
-            val children = bundle.elements.map {
+            val children = bundle.elements.toList.reverse.map {
               case (st, d) => s"${indent * (depth + 1)}$st = ${prettyPrintIO(d, depth + 1)}\n"
             }.reduce(_+_)
             s"$name{\n$children${indent * depth}}"
