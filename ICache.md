@@ -1,4 +1,10 @@
-io for a BigCore
+### how is cache invalidated
+* FENCE.I instruction (risc-v spec page 31)
+* in rocket whole cache is invalidated
+* can't invalidate icache of other harts
+* might change in future
+### IO
+* io for a BigCore
 ```
 ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   hartid = Input(UInt((1.W)))                            // id of the thread/processor
