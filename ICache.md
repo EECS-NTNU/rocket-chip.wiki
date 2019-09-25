@@ -22,7 +22,7 @@
 * 1 big array for all ways
 ## tlb
 * tlb is located in Frontend
-
+ 
 ### IO
 * io for a BigCore
 ```
