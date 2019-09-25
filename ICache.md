@@ -1,9 +1,12 @@
+### what's going on with the scratchpad???
+* seems to be off in the default config; used in tiny
 ### how is cache invalidated
 * FENCE.I instruction (risc-v spec page 31)
 * in rocket whole cache is invalidated
 * can't invalidate icache of other harts
 * might change in future
 # structure
+* lfsr used to determine way to replace on refill
 ## arrays
 ### tag_array
 * sram
@@ -16,10 +19,11 @@
 ### data_arrays
 * store cache lines
 * multiple arrays if tilelink width > addrwidth
-*
+* 1 big array for all ways
+## tlb
+* tlb is located in Frontend
 
 ### IO
-* tlb is done in Frontend
 * io for a BigCore
 ```
 ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
@@ -120,5 +124,5 @@ ICacheModule.tl_out = freechips.rocketchip.tilelink.TLBundle{
   }
 }
 
-ICacheModule.tl_in = doesn't exist (None) => no slave port
+ICacheModule.tl_in = doesn't exist (None) => no slave port (used only in scrtchpad cofig)
 ```
