@@ -20,9 +20,10 @@
 * store cache lines
 * multiple arrays if tilelink width > addrwidth
 * 1 big array for all ways
+* read in cycle 0
 ## tlb
 * tlb is located in Frontend
- 
+* 
 ### IO
 * io for a BigCore
 ```
