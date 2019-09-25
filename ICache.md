@@ -3,7 +3,23 @@
 * in rocket whole cache is invalidated
 * can't invalidate icache of other harts
 * might change in future
+# structure
+## arrays
+### tag_array
+* sram
+* stores part of paddr not used to index cache
+* read in cycle 0
+### vb_array
+* register
+* stores if cache lin is valid (1 bit)
+* read in cycle 1
+### data_arrays
+* store cache lines
+* multiple arrays if tilelink width > addrwidth
+*
+
 ### IO
+* tlb is done in Frontend
 * io for a BigCore
 ```
 ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
