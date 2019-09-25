@@ -14,7 +14,7 @@
 * read in cycle 0
 ### vb_array
 * register
-* stores if cache lin is valid (1 bit)
+* stores if cache line is valid (1 bit)
 * read in cycle 1
 ### data_arrays
 * store cache lines
