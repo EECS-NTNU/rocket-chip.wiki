@@ -2,18 +2,22 @@
 To prevent the FIRRTL compiler to optimize your structures away wrap them in dontTouch()'s
 
 ## Wrap-around inc/dec/add/sub
-`object WrapInc`
-`{`
-  `// "n" is the number of increments, so we wrap at n-1.`
-  `def apply(value: UInt, n: Int): UInt = {`
-    `if (isPow2(n)) {`
-      `(value + 1.U)(log2Ceil(n)-1,0)`
-    `} else {`
-      `val wrap = (value === (n-1).U)`
-      `Mux(wrap, 0.U, value + 1.U)`
-    `}`
-  `}`
-`}`
+```
+object WrapAdd
+{
+  // "n" is the number of increments, so we wrap at n-1.
+  def apply(value: UInt, amt: UInt, n: Int): UInt = {
+    if (isPow2(n)) {
+      (value + amt)(log2Ceil(n)-1,0)
+    } else {
+      val sum = Cat(0.U(1.W), value) + Cat(0.U(1.W), amt)
+      Mux(sum >= n.U,
+          sum - n.U,
+          sum)
+    }
+  }
+}
+```
 
 ## pretty print chisel wires before elaboration
 * enables flat printing of nested bundles (e.g. IO)
