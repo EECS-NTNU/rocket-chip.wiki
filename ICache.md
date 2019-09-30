@@ -45,8 +45,8 @@ ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
     valid = Output(Bool())
     bits = freechips.rocketchip.rocket.ICacheResp{
       data = Output(UInt((32.W)))
-      replay = Output(Bool())
-      ae = Output(Bool())
+      replay = Output(Bool())                            // seems to indicate that the instruction is not valid?? (e.g. data ecc error)
+      ae = Output(Bool())                                // tag ecc error
     }
   }
   invalidate = Input(Bool())

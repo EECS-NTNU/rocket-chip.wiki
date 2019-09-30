@@ -6,6 +6,33 @@
 * need to rerun ++2.12.4 at startup - haven't figured out workaround yet
 ### preserve unused signals in simulation
 * wrap in dontTouch
+# emulator workflow
+## make debug
+### generate flirtl
+`sbt "runMain 
+freechips.rocketchip.system.Generator 
+/home/david/git/freedom/rocket-chip/emulator/generated-src 
+freechips.rocketchip.system 
+TestHarness 
+freechips.rocketchip.system 
+DefaultConfig"`
+translates roughly into (doesn't really work; expects some kind of builder context - real version in system/Generator)
+```
+val targetDir = "/home/david/git/rocket-chip/vsim/generated-src"
+val topModuleProject = "freechips.rocketchip.system"
+val topModuleClass = "TestHarness"
+val configProject = "freechips.rocketchip.system"
+val configs = "DefaultConfig"
+
+import freechips.rocketchip.system.TestHarness
+import freechips.rocketchip.system.DefaultConfig
+val config = new Config(new DefaultConfig)
+// implicit is some kind of magic that selects it as default parameter
+implicit val params: Parameters = config.toInstance
+val module =  new TestHarness()(params)
+Driver.elaborate(() => module)
+```
+
 ### debugging
 * ~20s to generate fir
 * ~35s to compile fir to v
