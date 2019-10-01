@@ -75,6 +75,23 @@ The SB is really an extension of the ROB which keeps track of all the instructio
 
 ### LSU
 
+### TODOs Eager Delay
+Clean the Writeback interfaces:
+SB: 
+- exe_resp wb goes via ROB. But branches that WB here doesnt really make any sense
+- branch_xcpt via ROB: I dont even know exactly what this is
+- branch mispredict goes directly from BRU->SB. Kills branches and its decendants
+
+RQ:
+- SB writes to RQ 1 instr per CC. RQ does not iface to any BRU or EXU. 
+- Num WritePorts on RQ should be a config param
+- When a killed branch is written back to RQ he just drops that instr
+
+LSU:
+- LSU is also directly ifaced to BRU
+- Needs WB from RQ to flip shadow bit inorder to fire load to mem
+
+
 ### Design choices in Eager Delay
 NBNB Eager Delay doesnt support superscalar becuase:
 ROB kill => SB is scalar
