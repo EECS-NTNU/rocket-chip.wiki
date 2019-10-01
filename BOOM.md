@@ -12,9 +12,23 @@ make debug inside the verisim folder generates the verilator executable that als
 ## Running your own tests
 
 ## Understanding the BOOM
-The main file is 
+The main file is core.scala. Here all the modules are instantiated and their ifaces are connected. It is, however, somewhat counterintuitive as big bundles are passed to many ifaces, but in reality only a few wires are being used and they rely on the compilation tool to optimize away the unused ones.
 
 ### ROB
+The ROB is a Physical Register File design. This is not like the data-in-ROB design that we find in e.g. Tomasulos algo. It means that all the data resides in the Register File. The RF holds many more registers than the ISA dictates and we keep a Rename Map Table that contains the information about both the committed and the speculative state. 
+
+When an instr enters the Rename Stage, first the logical source operands. rd, rs1, rs2 are translated by the map table. prs1 and prs2 are directly read from the map table while pdst is read from the freelist. The lrd (logical dest reg) is looked up in the map table and this is called the stale physical destination specified (stale pdst). When the instruction commits the stale pdst is returned to the Free List.
+
+
+The ROB is a bit tricky. The enquing iface is simple. It is singular. But the WB iface is more complicated we have:
+- wb_resps  (writeback from the execution unit with the result of an instruction)
+- lsu_clr_unsafe (writeback from LSU that a load has been executed and can be committed at hoROB
+- lsu_clr_bsy (Writeback from LSU that Store is done)
+- lxcpt load exception, probably memory ordering error
+- bxcpt branch exception from branch unit
+- brinfo branch misspeculations (from exe unit I think)
+
+The ROB outputs a io.commit which is both for commit and rollback. It is being sent to many other modules. However one of the key places is the rename stages.
 
 ### LSU
 LSU has multiple interfaces to multiple parts of the pipeline.
@@ -60,3 +74,38 @@ The SB is really an extension of the ROB which keeps track of all the instructio
 ### Release Queue
 
 ### LSU
+
+### TODOs Eager Delay
+Clean the Writeback interfaces:
+SB: 
+- exe_resp wb goes via ROB. But branches that WB here doesnt really make any sense
+- branch_xcpt via ROB: I dont even know exactly what this is
+- branch mispredict goes directly from BRU->SB. Kills branches and its decendants
+
+RQ:
+- SB writes to RQ 1 instr per CC. RQ does not iface to any BRU or EXU. 
+- Num WritePorts on RQ should be a config param
+- When a killed branch is written back to RQ he just drops that instr
+
+LSU:
+- LSU is also directly ifaced to BRU
+- Needs WB from RQ to flip shadow bit inorder to fire load to mem
+
+
+### Design choices in Eager Delay
+NBNB Eager Delay doesnt support superscalar becuase:
+ROB kill => SB is scalar
+
+#### Shadow Buffer
+- Keeps the following bits per instruction:
+Data (True/False), Valid, was_killed, uop(The Micro)
+- Has interface to Branch Unit to deal with branch misspeculation (can be moved to only iface ROB maybe)
+- Has only a single commit port towards the Release Queue. Upon Branch mispredict or jmp xcpt the "was_killed" bit is flipped. But is only propagated to the RQ when its at the Head of the SB.
+This is to simplify SB head/tail and commit logic. We dont want to commit anything from the SB out-of-order. This could also be a mistake. 
+
+#### Release Queue
+- Has a 2 commit ports to the LSU where it sets the is_shadowed bit to 0 when the SB is invalidated.
+
+
+#### LSU
+The LSU will not retry TLB on a shadowed load, it will also not wakeup a shadowed load. Could this cause a deadlock?
