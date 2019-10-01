@@ -20,7 +20,8 @@ sw t0, 0(t1)
 # Expose tohost and fromhost to Spike so we can communicate with it.
 .data
 .align 6; .global tohost;   tohost:   .dword 0
-.align 6; .global fromhost; fromhost: .dword 0``` 
+.align 6; .global fromhost; fromhost: .dword 0
+``` 
 
 linker script
 ```
