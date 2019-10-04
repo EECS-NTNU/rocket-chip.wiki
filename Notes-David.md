@@ -61,6 +61,19 @@ mv -f /home/david/git/freedom/rocket-chip/emulator/generated-src/freechips.rocke
 * ~35s to compile fir to v
 * ~5min total => verilator step dominates
 
+# soc
+### defualt memory map
+```
+Generated Address Map
+	       0 -     1000 ARWX  debug-controller@0
+	    3000 -     4000 ARWX  error-device@3000
+	   10000 -    20000  R X  rom@10000                     //tilelink/BootROM.scala  
+	 2000000 -  2010000 ARW   clint@2000000
+	 c000000 - 10000000 ARW   interrupt-controller@c000000
+	60000000 - 80000000  RWX  mmio-port-axi4@60000000
+	80000000 - 90000000  RWXC memory@80000000               //subsystem/Ports.scala - CanHaveMasterAXI4MemPort
+```
+
 # rocket
 * s1, s2,...sn delayed by n cycles in relation to req
 * register file = rf in RocketCore
