@@ -2,6 +2,7 @@
 * https://github.com/ucb-bar/fpga-zynq - original zynq repository
 * https://www.lowrisc.org/docs/refresh-v0.6/ - modified (sv shell?) rocket running on zynq 
 * https://github.com/sifive/freedom - supports virtex 7 and atrix 7
+* https://github.com/cnrv/fpga-rocket-chip -seems to have a good description of the whole boot process
 # parallella-riscv
 * https://github.com/eliaskousk/parallella-riscv
 * updated for zynq
@@ -15,3 +16,21 @@
 ## versions used
 * rocket: 04.2018
 * testchipip: 04.2018
+
+# Alternative
+* build simple system with only uart, jtag and axi-ram
+## Advantages: 
+* jtag seems to be using the new debugging interface => possibly able to track rocket repository
+* no need to deal with linux on zynq - only uboot necessary for ram
+* uart and jtag should be mappable to gpio - use external jtag tool for debugging
+* might be less work than figuring out how to deal with all the deprecated stuff needed for fesvr
+## Things to figure out:
+### Is booting over jtag possible??
+* probably - since afaik the emulator uses same interface to load binaries
+##TODO checklist
+* build minimal rocket config using diplomacy
+* build minimal vivado project that has access to ram
+* find/build suitable uboot image
+* modify bootrom to start into debug mode??
+* ???
+* profit
