@@ -29,8 +29,28 @@
 * probably - since afaik the emulator uses same interface to load binaries
 ##TODO checklist
 * build minimal rocket config using diplomacy
+    * done
 * build minimal vivado project that has access to ram
+    * adjusting the existing design
+        * connect reset to jtag_reset?
+    * had to modify vivado init script to use US number format to get clock to work: 
+        https://www.xilinx.com/support/answers/53090.html
+        /home/david/Xilinx/Vivado/2019.1/scripts/Vivado_init.tcl
 * find/build suitable uboot image
 * modify bootrom to start into debug mode??
+    * uart output in bootloader??
+* figure out how to debug using jtag
+    * openocd??
+        * basic procedure: https://github.com/riscv/riscv-isa-sim
+    * try it using emulator with suitable config
+        * described in https://github.com/chipsalliance/rocket-chip/issues/1339
+* step by step instructions:
+    * generate verilog
+    * generate bitstream
+    * flash bitstream
+    * connect jtag
+    * start openocd
+    * start gdb
+    * load desired elf file
 * ???
 * profit
