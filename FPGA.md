@@ -30,6 +30,7 @@
 ##TODO checklist
 * build minimal rocket config using diplomacy
     * done
+    TODO: handle jtag tdo tristate??
 * build minimal vivado project that has access to ram
     * adjusting the existing design
         * connect reset to jtag_reset?
@@ -37,6 +38,8 @@
         https://www.xilinx.com/support/answers/53090.html
         /home/david/Xilinx/Vivado/2019.1/scripts/Vivado_init.tcl
 * find/build suitable uboot image
+    * http://adiuvoengineering.com/microzed-chronicles/
+    * https://forums.xilinx.com/t5/Xcell-Daily-Blog-Archived/A-Boot-Loader-for-MicroZed-Adam-Taylor-s-MicroZed-Chronicles/ba-p/378855
 * modify bootrom to start into debug mode??
     * uart output in bootloader??
 * figure out how to debug using jtag
@@ -50,7 +53,26 @@
     * flash bitstream
     * connect jtag
     * start openocd
+        * ~/git/freedom/builds/NtnuRocketZynq/openocd/openocd$ sudo $RISCV/bin/openocd -f jtag.cfg
     * start gdb
+        * ~/git/freedom/builds/NtnuRocketZynq/openocd$ $RISCV/bin/riscv64-unknown-elf-gdb xip.elf
+        * target remote localhost:3333
     * load desired elf file
 * ???
 * profit
+# freedom zybo
+* seems to work
+# JTAG connection
+|JTAG signal      |ftdi 2232H Pin    |PYNQ-Z1 Pin     |ZYNQ Pin     |color        |
+|-----------------|------------------|----------------|-------------|-------------|
+|GND              |GND               |GND             |GND          |brown        |
+|JTAG_TCK         |AD0               |IO37?           |Y7           |orange       |
+|JTAG_TMS         |AD3               |IO1             |U12          |blue         |
+|JTAG_TDI         |AD1               |IO2             |U13          |yellow       |
+|JTAG_TDO_data    |AD2               |IO3             |V13          |green        |
+|JTAG_TDO_driven  |-                 |IO4             |V15          |-            |
+|JTAG_reset       |AC2               |IO5             |T15          |purple       |
+|UART_txd         |                  |IO6             |R16          |             |
+|UART_rxd         |                  |IO7             |U17          |             |
+
+https://www.instructables.com/id/ESP32-Cheap-Solution-for-in-Circruit-Debug/
