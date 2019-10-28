@@ -16,6 +16,10 @@
 ## versions used
 * rocket: 04.2018
 * testchipip: 04.2018
+# PYNQ-Z1 docu
+* https://reference.digilentinc.com/reference/programmable-logic/pynq-z1/reference-manual#basic_io
+* Arty Z7-20 - mostly the same but better docu (e.g. vivado boardfiles) - https://reference.digilentinc.com/reference/programmable-logic/arty-z7/start
+
 
 # Alternative
 * build simple system with only uart, jtag and axi-ram
@@ -40,6 +44,17 @@
 * find/build suitable uboot image
     * http://adiuvoengineering.com/microzed-chronicles/
     * https://forums.xilinx.com/t5/Xcell-Daily-Blog-Archived/A-Boot-Loader-for-MicroZed-Adam-Taylor-s-MicroZed-Chronicles/ba-p/378855
+    * https://www.xilinx.com/html_docs/xilinx2018_1/SDK_Doc/SDK_concepts/concept_fsbl_parameters.html
+    * https://www.xilinx.com/html_docs/xilinx2018_1/SDK_Doc/SDK_tasks/task_creatinganewzynqfsblapplicationproject.html
+    * https://www.xilinx.com/html_docs/xilinx2018_1/SDK_Doc/SDK_tasks/task_creatingabootimage.html
+    * https://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_1/ug1165-zynq-embedded-design-tutorial.pdf
+    * if using linux: 
+        * https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841683/Linux+Reserved+Memory
+    Arty BSP:
+        * https://github.com/Digilent/Petalinux-Arty-Z7-20
+    * https://www.centennialsoftwaresolutions.com/post/bare-metal-application-boot-from-flash-on-the-xilinx-zynq-7000-of-the-zc702
+    * https://forums.xilinx.com/t5/Processor-System-Design/PYNQ-Z1-Bootloader-Bin-QSPI-SD-Generation-Boot-Not-Working/td-p/737750
+    * http://svenand.blogdrives.com/archive/201.html
 * modify bootrom to start into debug mode??
     * uart output in bootloader??
 * figure out how to debug using jtag
