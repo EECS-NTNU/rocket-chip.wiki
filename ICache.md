@@ -30,7 +30,7 @@
 ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
   hartid = Input(UInt((1.W)))                            // id of the thread/processor
   req = chisel3.util.DecoupledIO{                        // read request
-    ready = Output(Bool())
+    ready = Output(Bool())                               // true if tl data on d is not arriving
     valid = Input(Bool())
     bits = freechips.rocketchip.rocket.ICacheReq{
       addr = Input(UInt((39.W)))

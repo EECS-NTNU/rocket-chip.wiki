@@ -71,6 +71,7 @@
         * ~/git/freedom/builds/NtnuRocketZynq/openocd/openocd$ sudo $RISCV/bin/openocd -f jtag.cfg
     * start gdb
         * ~/git/freedom/builds/NtnuRocketZynq/openocd$ $RISCV/bin/riscv64-unknown-elf-gdb xip.elf
+        * set remotetimeout 2000
         * target remote localhost:3333
     * load desired elf file
 * ???

@@ -83,3 +83,11 @@ Generated Address Map
     * DCache when nMSHRs == 0 (for all default CPU configs) => ignore NBDCache
 
 * hartId = hardware thread id
+
+# emulator
+
+cd git/freedom/rocket-chip/emulator/
+make debug CONFIG=DefaultNaiveConfig
+make test CONFIG=DefaultNaiveConfig
+$RISCV/bin/spike-dasm
+cat output-naive.out | $RISCV/bin/spike-dasm > output-naive.out-dasm 
