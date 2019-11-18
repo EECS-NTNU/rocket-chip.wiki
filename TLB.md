@@ -8,7 +8,7 @@
 * asid used nowhere in tlb??
 * what exactly are superpages?? can they be directly translated?? - higher level pages that can also be leafs
 * ignore superpages => store fractions of them
-* what does special entry do?? somekind of memory protection thing if pmp works on sub page granularity
+* what does special entry do?? some kind of memory protection thing if pmp works on sub page granularity
 
 ```
 TLB.io = Bundle{

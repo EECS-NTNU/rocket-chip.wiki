@@ -91,6 +91,7 @@ cd git/freedom/rocket-chip/emulator/
 make debug CONFIG=DefaultNaiveConfig
 make test CONFIG=DefaultNaiveConfig
 make -j6 run-asm-tests CONFIG=DefaultNaiveConfig
+grep -R "TLB" output
 
 # Masterplan:
 * [x] simplyfy icache
