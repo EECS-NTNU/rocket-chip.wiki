@@ -37,7 +37,7 @@ ICacheModule.io = freechips.rocketchip.rocket.ICacheBundle{
     }
   }
   s1_paddr = Input(UInt((38.W)))                         // physical address delayed one cycle w.r.t. req
-  s2_vaddr = Input(UInt((39.W)))                         // virtual address delayed two cycles w.r.t. req
+  s2_vaddr = Input(UInt((39.W)))                         // virtual address delayed two cycles w.r.t. req - 1 bit more 
   s1_kill = Input(Bool())
   s2_kill = Input(Bool())
   s2_prefetch = Input(Bool())

@@ -1,4 +1,5 @@
 # usefull stuff
+https://github.com/riscv/riscv-asm-manual/blob/master/riscv-asm.md
 ### setting up Intellij:
 * import sbt (use sbt shell for build and import)
 * in sbt shell in intellij: ++2.12.4
@@ -89,5 +90,30 @@ Generated Address Map
 cd git/freedom/rocket-chip/emulator/
 make debug CONFIG=DefaultNaiveConfig
 make test CONFIG=DefaultNaiveConfig
-$RISCV/bin/spike-dasm
-cat output-naive.out | $RISCV/bin/spike-dasm > output-naive.out-dasm 
+make -j6 run-asm-tests CONFIG=DefaultNaiveConfig
+
+# Masterplan:
+* [x] simplyfy icache
+* [x] move tlb from frontend into icache
+* [ ] create simplified tlb
+    * [ ] remove superpages
+    * [ ] test superpages
+    * [ ] figure out special_entry
+* [ ] unify them into tlc
+* [ ] speed up emulator
+    * ~5% actual program - rest overhead
+    * [ ] load simple elf file usinf emulator => fast
+        * strip down elf file but keep _start and tohost
+            * $RISCV/bin/riscv64-unknown-elf-objcopy --update-section .text.init=empty_file -R .text -R .rodata.str1.8 -R .bss -R .comment -S -K _start -K fromhost -K tohost  test.elf test_modified.elf
+    * [ ] load rest into memory using loadmem
+        * not yet supported in chisel version used by freedom
+        https://github.com/freechipsproject/chisel3/wiki/Chisel-Memories
+    * [ ] fromhost and tohost need right value
+        * [ ] generate suitable empty elf file
+    * [ ] SREC http://www.electronicsfaq.com/2011/09/motorola-s-record-file.html
+        $RISCV/bin/riscv64-unknown-elf-objcopy -O srec test.elf test.srec
+
+
+# Evaluation:
+* https://vlsida.github.io/OpenRAM/
+* https://www.eda.ncsu.edu/wiki/FreePDK45:Contents
