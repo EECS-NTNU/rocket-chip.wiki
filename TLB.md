@@ -1,14 +1,18 @@
 ### seems to support superpages => which size?? sv32?? sv39??
-* vaddr = 39 bits => sv39 for 64bit
-* has connection to ptw
-* how to handle superpages?? - no l2 tlb
 * does tlb flush on context switch? - selective flushing
 * "tag" can't be in cam - too expensive!
 * does rocket have ASIDs?? - yes
 * asid used nowhere in tlb??
+* what does special entry do?? some kind of memory protection thing if pmp works on sub page granularity
+* what to do when vm is disabled?? flush on change and "translate" physical?
+* fraction special page
+* make sure superpage invalidation is correct (level+comparison)
+solved:
+* vaddr = 39 bits => sv39 for 64bit
+* has connection to ptw
+* how to handle superpages?? - no l2 tlb
 * what exactly are superpages?? can they be directly translated?? - higher level pages that can also be leafs
 * ignore superpages => store fractions of them
-* what does special entry do?? some kind of memory protection thing if pmp works on sub page granularity
 
 ```
 TLB.io = Bundle{
