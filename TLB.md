@@ -7,6 +7,13 @@
         * asid used nowhere in tlb??   
     * how to make sure entries are not accidentally invalidate by bp? performance only...
 * make sure superpage invalidation is correct (level+comparison) => fragmented superpage??
+* make sure tlb actualy works - not sure about different tags for one entry... - seems correct - because sectored hit is checked
+* thrashing behavior when crossing page boundry in physical mode => need ability to represent more than one physical page in tlb
+* sectored tlb is opposite of what we want! - fuses pages together!
+
+* debugging infrastructure is big problem - not deterministic - get different execution flows - hard to compare
+* no visibility outside of module scoe (debugging gets harder)
+
 * make sure replaced/flushed tlb entries don't get lines validated => set invalidated status when tlb is changed while cache is refilling?
 solved:
 * vaddr = 39 bits => sv39 for 64bit

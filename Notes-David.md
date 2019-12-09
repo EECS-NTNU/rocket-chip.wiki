@@ -60,7 +60,7 @@ mv -f /home/david/git/freedom/rocket-chip/emulator/generated-src/freechips.rocke
 ### speedup
 * ~20s to generate fir
 * ~35s to compile fir to v
-* ~5min total => verilator step dominates
+* ~5min total => verilator/gcc step dominates
 
 # soc
 ### defualt memory map
@@ -92,15 +92,16 @@ make debug CONFIG=DefaultNaiveConfig
 make test CONFIG=DefaultNaiveConfig
 make -j6 run-asm-tests CONFIG=DefaultNaiveConfig
 grep -R "TLB" output
+regex : "C0:     (\d)+"
 
 # Masterplan:
 * [x] simplyfy icache
 * [x] move tlb from frontend into icache
-* [ ] create simplified tlb
-    * [ ] remove superpages
-    * [ ] test superpages
-    * [ ] figure out special_entry
-* [ ] unify them into tlc
+* [x] create simplified tlb
+    * [x] remove superpages
+    * [x] test superpages
+    * [x] figure out special_entry
+* [x] unify them into tlc
 * [ ] speed up emulator
     * ~5% actual program - rest overhead
     * [ ] load simple elf file usinf emulator => fast
@@ -114,7 +115,58 @@ grep -R "TLB" output
     * [ ] SREC http://www.electronicsfaq.com/2011/09/motorola-s-record-file.html
         $RISCV/bin/riscv64-unknown-elf-objcopy -O srec test.elf test.srec
 
+# Report TODO:
+## Introduction
+* RISC-V
+* Open source hardware
+* energy efficency
+* chisel high level HDL
+* overview
+
+## Background
+* RISC-V
+    * ICache Memory Model
+    * Virtual Memory
+    * Memory Protection?
+* TileLink
+* Diplomacy
+* COnfiguration
+* test programs
+###TLC
+## Implementation
+## Results
+* Runtime
+## Discussion/Future work
+* run linux and proper benchmarks
+* get FPGA subsystem to work
+* use yosys + freepdk + openram as open source ASIC synthesis toolchain
+* optimze
+* modify TLB to use set accosiative design + change lookup to sequential
+* use micropages + increase associativity (2**n-1)-way - 0 as invalid - disadvantage: must write WP for invalidation
+* evaluate TLC DCache
+* bring back ECC
+* evaluate other optimisations
+## Conclusion
+* Too many unknowns in performance evaluation
+* 
+
 
 # Evaluation:
 * https://vlsida.github.io/OpenRAM/
 * https://www.eda.ncsu.edu/wiki/FreePDK45:Contents
+## FPGA:
+* modify rocket config in src/main/scala/ntnu/zynq/Config.scala
+* generate NtnuRocketZynq verilog
+cd ~/git/freedom
+make -f Makefile.NtnuRocketZynq verilog
+* generate quartus project & synthesize
+cd ~/git/parallella-riscv
+./scripts/build.fpga.bitstream.sh
+
+# Methodology:
+
+create_project tlc_eval /home/david/git/freedom/builds/NtnuRocketZynq/tlc_eval -part xc7z020clg400-1
+set_property board_part digilentinc.com:arty-z7-20:part0:1.0 [current_project]
+add_files {/home/david/git/freedom/builds/NtnuRocketZynq/ntnu.zynq.NtnuRocketZynqConfig.v /home/david/git/freedom/builds/NtnuRocketZynq/verilog_wrapper }
+set top_module NtnuRocketZynqTop
+set_property STEPS.WRITE_BITSTREAM.TCL.PRE {/home/david/git/freedom_zybo/freedom/fpga-shells/xilinx/zybo/tcl/no_connect.tcl} [get_runs impl_1]
